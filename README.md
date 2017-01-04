@@ -14,7 +14,7 @@ The approach is described in our manuscript: XXX
 
 The input for READ is a pair of files in Plink's TPED/TFAM format containing information on the individuals and their genotypes. Please note that you should use a single file pair per test population. Read assumes that missing data is coded as "0". [Plink](http://pngu.mgh.harvard.edu/~purcell/plink/) can be used to filter and manipulate files.
 
-First, you'll need to clone this repository or download the two scripts READ.py and READscript.R from this site. You might want to make the file READ.py executable (chmod +x).
+First, you'll need to clone this repository (hg clone https://tguenther@bitbucket.org/tguenther/read) or download the two scripts READ.py and READscript.R from [this site](https://bitbucket.org/tguenther/read/src). You might want to make the file READ.py executable (chmod +x).
 
 Assume you have READ and a pair of files example.tped and example.tfam in your current directory, then you can simply run READ like this:
 
