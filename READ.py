@@ -111,7 +111,7 @@ if Filetype == "TPED":
 				if (full_call_var_corrected!=0):
 					P2 = float(valor)/full_call_var_corrected
 					P0 = float(IBS0/full_call_var_corrected)
-					OutString= "%s\t%s\t%s\t%i\t%i\t%i\t%.3f\t%.3f\t%i\t%i" % (pair, Chromosome, window_index, full_call_var, valor, IBS0,P2,P0,missing,full_call_var_corrected)
+					OutString= "%s\t%s\t%s\t%i\t%i\t%i\t%f\t%f\t%i\t%i" % (pair, Chromosome, window_index, full_call_var, valor, IBS0,P2,P0,missing,full_call_var_corrected)
 					OutFile.write(OutString+ '\n')
 				
 			for key in dictionary_pair_individuals:
@@ -175,7 +175,7 @@ print "Normalization started"
 
 ###Run R script
 import subprocess
-process = subprocess.Popen("%s READscript.R %s %s" %("Rscript",norm_method,norm_value), stdout=subprocess.PIPE,stderr=subprocess.PIPE,shell=True) 
+process = subprocess.Popen("%s %s/READscript.R %s %s" %("Rscript",os.path.dirname(os.path.realpath(sys.argv[0])),norm_method,norm_value), stdout=subprocess.PIPE,stderr=subprocess.PIPE,shell=True)
 ###
 
 out, err = process.communicate()
