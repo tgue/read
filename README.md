@@ -2,7 +2,14 @@
 
 This is a repository containing the scripts used for READ. READ is a method to infer the degree of relationship (up to second degree, i.e. nephew/niece-uncle/aunt, grandparent-grandchild or half-siblings) for a pair of low-coverage individuals.
 
-The approach is described in our manuscript: XXX
+The approach is described in our manuscript: 
+
+Estimating genetic kin relationships in prehistoric populations
+
+Jose Manuel Monroy Kuhn, Mattias Jakobsson, Torsten Günther
+
+doi: https://doi.org/10.1101/100297 
+http://biorxiv.org/content/early/2017/01/13/100297
 
 ## Requirements ##
 
@@ -12,7 +19,7 @@ The approach is described in our manuscript: XXX
 
 ## How to use READ? ##
 
-The input for READ is a pair of files in Plink's TPED/TFAM format containing information on the individuals and their genotypes. Please note that you should use a single file pair per test population. Read assumes that missing data is coded as "0". [Plink](http://pngu.mgh.harvard.edu/~purcell/plink/) can be used to filter and manipulate files.
+The input for READ is a pair of files in Plink's TPED/TFAM format containing information on the individuals and their genotypes. Please note that you should use a single file pair per test population (you can use Plink's --keep to filter individuals from TPED/TFAM files). READ assumes that missing data is coded as "0". READ also assumes that all individuals in the input file are completely homozygous. [Plink](http://pngu.mgh.harvard.edu/~purcell/plink/) can be used to filter and manipulate files. If you are starting from a VCF file, please use [vcftools](http://vcftools.sourceforge.net/man_latest.html) and the option --plink-tped to prepare the input files. If that VCF file is an all-sites VCF, please also exclude non-polymorphic and low frequency variants (e.g. --maf 0.01).
 
 First, you'll need to clone this repository (hg clone https://tguenther@bitbucket.org/tguenther/read) or download the two scripts READ.py and READscript.R from [this site](https://bitbucket.org/tguenther/read/src). You might want to make the file READ.py executable (chmod +x).
 
@@ -20,7 +27,9 @@ Assume you have READ and a pair of files example.tped and example.tfam in your c
 
 python READ.py example
 
-The results of your READ analysis can be found in the two files READ_results and meansP0_AncientDNA_normalized. The main result file is READ_results. It contains four columns: the pair of individuals, the normalized mean P0 score for that pair and two columns showing how many standard errors the normalized mean P0 score is from a higher degree of relationship (third column) and a lower degree of relationship (fourth column). meansP0_AncientDNA_normalized is mainly for READ's internal use but it can be used for normalization with a user-defined value (see below).
+The results of your READ analysis can be found in the two files READ_results and meansP0_AncientDNA_normalized. The main result file is READ_results. It contains four columns: the pair of individuals, the normalized mean P0 score for that pair and two columns showing how many standard errors that normalized mean P0 score is from a higher degree of relationship (Z_upper, third column) and a lower degree of relationship (Z_lower, fourth column). These values can be used to assess the certainty of the classification. We observed in our simulations that false classifications were enriched when the normalized mean P0 score were less than two standard errors from the nearest threshold (i.e. |Z|<2).
+
+meansP0_AncientDNA_normalized is mainly for READ's internal use but it can be used for normalization with a user-defined value (see below).
 
 ### Normalization ###
 
