@@ -7,7 +7,9 @@ Current READ version only supports .tped files.
 READ.py <InputFile> <standardization> <standardization_value>
 """
 
-print "===Thank you for using Relationship Estimation from Ancient DNA (READ)==="
+print "   ===Thank you for using Relationship Estimation from Ancient DNA (READ)==="
+print ""
+print ""
 
 import re
 import random
@@ -54,7 +56,8 @@ full_call_var=0
 full_call_var_corrected=0
 List_individuals=[]
 
-print "Starting pairwise comparisons"
+print "Starting pairwise comparisons in windows"
+print ""
 
 
 if Filetype == "TPED":
@@ -80,14 +83,19 @@ if Filetype == "TPED":
 	InFile.seek(0)
 	OutFile.write("PairIndividuals\tChromosome\tWindowIndex\tSNVperWindow\tIBS2\tIBS0\tP1\tP0\tMissing\n")
 	previous_window=0
+	snp_count=0
 	
 	for Line in InFile:
+		snp_count+=1
 		Line = Line.strip("\n")
 		ElementList = Line.split()
 		Chromosome = int(ElementList[0])
 		Position = int(ElementList[3])
 		Genotype= ElementList[4:]
 		window_index=Position/1000000
+
+		if (snp_count%5000)==0:
+			print "Current position: Chromosome %s, bp %s" %(Chromosome,Position)
 		
 		Genotype="".join(Genotype)
 		Alleles_individuals = [Genotype[i:i+2] for i in range(0, len(Genotype), 2)]
@@ -111,7 +119,7 @@ if Filetype == "TPED":
 				if (full_call_var_corrected!=0):
 					P2 = float(valor)/full_call_var_corrected
 					P0 = float(IBS0/full_call_var_corrected)
-					OutString= "%s\t%s\t%s\t%i\t%i\t%i\t%f\t%f\t%i\t%i" % (pair, Chromosome, window_index, full_call_var, valor, IBS0,P2,P0,missing,full_call_var_corrected)
+					OutString= "%s\t%s\t%s\t%i\t%i\t%i\t%.3f\t%.3f\t%i\t%i" % (pair, Chromosome, window_index, full_call_var, valor, IBS0,P2,P0,missing,full_call_var_corrected)
 					OutFile.write(OutString+ '\n')
 				
 			for key in dictionary_pair_individuals:
@@ -134,6 +142,8 @@ else:
 
 OutFile.close()
 InFile.close()
+
+print ""
 
 ###Order intermediate Output
 OutFile_1=open('READ_output_ordered_firstline', 'w') #This will be the ordered Output
@@ -173,9 +183,11 @@ InFile.close()
 
 print "Normalization started"
 
+print""
+
 ###Run R script
 import subprocess
-process = subprocess.Popen("%s %s/READscript.R %s %s" %("Rscript",os.path.dirname(os.path.realpath(sys.argv[0])),norm_method,norm_value), stdout=subprocess.PIPE,stderr=subprocess.PIPE,shell=True)
+process = subprocess.Popen("%s READscript.R %s %s" %("Rscript",norm_method,norm_value), stdout=subprocess.PIPE,stderr=subprocess.PIPE,shell=True) 
 ###
 
 out, err = process.communicate()
@@ -201,22 +213,22 @@ for Line in InFile:
 		ElementList = Line.split(" ")
 		PairIndividuals=ElementList[0]
 		P0=float(ElementList[1])
-		err=float(ElementList[2])
-		if (P0 >= 0.9):
+		err=float(ElementList[5])    #float(ElementList[2])
+		if (P0 >= 0.90625):
 			Relationship="Unrelated"
 			Zup='NA'
-			Zdown=(0.9-P0)/err
-		elif (P0 >= 0.80):
+			Zdown=(0.90625-P0)/err
+		elif (P0 >= 0.8125):
 			Relationship="Second Degree"
-			Zup=(0.9-P0)/err
-			Zdown=(0.8-P0)/err
-		elif (P0 >= 0.65):
+			Zup=(0.90625-P0)/err
+			Zdown=(0.8125-P0)/err
+		elif (P0 >= 0.625):
 			Relationship="First Degree"
-			Zup=(0.8-P0)/err
-			Zdown=(0.65-P0)/err
+			Zup=(0.8125-P0)/err
+			Zdown=(0.625-P0)/err
 		else:
 			Relationship="IdenticalTwins/SameIndividual"
-			Zup=(0.65-P0)/err
+			Zup=(0.625-P0)/err
 			Zdown='NA'
 		
 		OutString="%s\t%s\t%s\t%s" % (PairIndividuals,Relationship,Zup,Zdown)
@@ -224,11 +236,13 @@ for Line in InFile:
 
 InFile.close()
 OutFile.close()
+
+print ""
 ###
 
 for file in list_filestocat:
 	os.remove(file)
-os.remove("Read_intermediate_output")
-os.remove("READ_output_ordered")
+#os.remove("Read_intermediate_output")
+#os.remove("READ_output_ordered")
 
 print "READ analysis finished. Please check READ_results for results!"	
