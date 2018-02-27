@@ -213,7 +213,7 @@ for Line in InFile:
 		ElementList = Line.split(" ")
 		PairIndividuals=ElementList[0]
 		P0=float(ElementList[1])
-		err=float(ElementList[5])    #float(ElementList[2])
+		err=float(ElementList[2])
 		if (P0 >= 0.90625):
 			Relationship="Unrelated"
 			Zup='NA'
