@@ -2,14 +2,13 @@
 
 This is a repository containing the scripts used for READ. READ is a method to infer the degree of relationship (up to second degree, i.e. nephew/niece-uncle/aunt, grandparent-grandchild or half-siblings) for a pair of low-coverage individuals.
 
-The approach is described in our manuscript: 
+The approach is described in our paper: 
 
-Estimating genetic kin relationships in prehistoric populations
+Jose Manuel Monroy Kuhn, Mattias Jakobsson, Torsten Günther: "Estimating genetic kin relationships in prehistoric populations" Plos ONE (2018)
 
-Jose Manuel Monroy Kuhn, Mattias Jakobsson, Torsten Günther
+doi: https://doi.org/10.1371/journal.pone.0195491
 
-doi: https://doi.org/10.1101/100297 
-http://biorxiv.org/content/early/2017/01/13/100297
+http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0195491
 
 ## Requirements ##
 
