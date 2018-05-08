@@ -18,6 +18,7 @@ http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0195491
 
 ## Changelog ##
 
+* 08/05/2018: Option to change window size added (user request)
 * 09/02/2018: Classification thresholds updated. The new thresholds are based on theoretical expectations and performed well in simulations.
 * 09/02/2018: Graphical output of results added
 
@@ -59,6 +60,8 @@ A normalization is only required when a user-defined values is used instead of t
 * **mean** - READ uses the mean across all pairs for normalization, this would be more sensitive to outliers in the data (e.g. recent migrants or identical twins)
 * **max** - READ uses the maximum across all pairs for normalization. This should be used to test trios where both parents are supposed to be unrelated but the offspring is a first degree relative to both others.
 * **value** <val> - READ uses a user-defined value for normalization. This can be used if the value from another population should be used for normalization. That would be useful if only two individuals are available for the test population. A value can be obtained from the NonNormalizedP0 column of the file meansP0_AncientDNA_normalized from a previous run of READ.
+
+Optionally, one can add --window_size <value> at the end in order to modify the window size used (default: 1000000). We did not explore alternative window sizes in the paper.
 
 ## Contact ##
 

@@ -4,7 +4,17 @@ Usage ="""
 
 Current READ version only supports .tped files.
 
-READ.py <InputFile> <standardization> <standardization_value>
+READ.py <InputFile> <normalization> <normalization_value>
+
+A normalization is only required when a user-defined values is used instead of the median, mean or maximum of the test population. All normalization settings are described below:
+
+    median (default) - assuming that most pairs of compared individuals are unrelated, READ uses the median across all pairs for normalization.
+    mean - READ uses the mean across all pairs for normalization, this would be more sensitive to outliers in the data (e.g. recent migrants or identical twins)
+    max - READ uses the maximum across all pairs for normalization. This should be used to test trios where both parents are supposed to be unrelated but the offspring is a first degree relative to both others.
+    value <val> - READ uses a user-defined value for normalization. This can be used if the value from another population should be used for normalization. That would be useful if only two individuals are available for the test population. A value can be obtained from the NonNormalizedP0 column of the file meansP0_AncientDNA_normalized from a previous run of READ.
+
+Optionally, one can add --window_size <value> at the end in order to modify the window size used (default: 1000000).
+
 """
 
 print "   ===Thank you for using Relationship Estimation from Ancient DNA (READ)==="
@@ -22,11 +32,21 @@ Arguments = sys.argv[1:]
 norm_method="median"
 norm_value=''
 Filetype='TPED'
-if len(Arguments)>=2:
-	norm_method=Arguments[1]
-if len(Arguments)>=3:
-	norm_value=float(Arguments[2])
+window_size=1000000
 
+if len(Arguments)==0:
+	sys.exit(Usage)
+
+if len(Arguments)>=2 and Arguments[2] in ["median","mean","max","value"]:
+	norm_method=Arguments[1]
+if len(Arguments)>=3 and Arguments[2]=="value":
+	norm_value=float(Arguments[2])
+if "--window_size" in Arguments:
+	ws_index=Arguments.index("--window_size")
+	if len(Arguments)>(ws_index+1):
+		window_size=int(Arguments[ws_index+1])
+	else:
+		sys.exit("No window size specified!")
 	
 	
 	
@@ -92,7 +112,7 @@ if Filetype == "TPED":
 		Chromosome = int(ElementList[0])
 		Position = int(ElementList[3])
 		Genotype= ElementList[4:]
-		window_index=Position/1000000
+		window_index=Position/window_size
 
 		if (snp_count%5000)==0:
 			print "Current position: Chromosome %s, bp %s" %(Chromosome,Position)
