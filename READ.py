@@ -37,9 +37,9 @@ window_size=1000000
 if len(Arguments)==0:
 	sys.exit(Usage)
 
-if len(Arguments)>=2 and Arguments[2] in ["median","mean","max","value"]:
+if len(Arguments)>=2 and Arguments[1] in ["median","mean","max","value"]:
 	norm_method=Arguments[1]
-if len(Arguments)>=3 and Arguments[2]=="value":
+if len(Arguments)>=3 and Arguments[1]=="value":
 	norm_value=float(Arguments[2])
 if "--window_size" in Arguments:
 	ws_index=Arguments.index("--window_size")
