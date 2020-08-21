@@ -26,7 +26,7 @@ http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0195491
 
 ### Obtaining READ ###
 
-You'll need to clone this repository (hg clone https://tguenther@bitbucket.org/tguenther/read) or download the two scripts READ.py and READscript.R from [this site](https://bitbucket.org/tguenther/read/src). You might want to make the file READ.py executable (chmod +x).
+You'll need to clone this repository (git clone https://tguenther@bitbucket.org/tguenther/read.git) or download the two scripts READ.py and READscript.R from [this site](https://bitbucket.org/tguenther/read/src). You might want to make the file READ.py executable (chmod +x).
 
 ### Preparation of input files ###
 
